@@ -1,0 +1,11 @@
+0.0.2 2001-02-07 const
+   JDOM XMI Writer String collection bug fixed. Now every created element
+   became repostory root until it will became owned. Event listeners are
+   supported for repository. All events could are processed. For this reasone
+   recovered event have been renamed to created event. And object creation in
+   the repostory could be detected. XMIReader and XMIWriter  will now support
+   associations w/o references and association where there are no reference
+   from composite end. 
+
+0.0.1 2001-02-02 const
+   First version in CVS.

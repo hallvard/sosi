@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Class-Path: jdom.jar nsmdf.jar nsmof.jar
+
+Name: ru/novosoft/mdf/generator
+Specification-Title: Novosoft MDF Generator API
+Specification-Version: @version@
+Specification-Vendor: Novosoft Inc.
+Created-By: 1.3.0 (Sun Microsystems Inc.)
+Implementation-Vendor: Novosoft Inc.
+Implementation-Version: @version@
+Implementation-Title: Novosoft MDF Generator

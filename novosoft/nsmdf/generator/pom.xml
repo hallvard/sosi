@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ru.novosoft</groupId>
+    <artifactId>nsmdf-generator</artifactId>
+    <version>0.0.2</version>
+
+    <parent>
+        <groupId>ru.novosoft</groupId>
+        <artifactId>nsmdf-mdf-parent</artifactId>
+        <version>0.0.2</version>
+    </parent>
+
+    <name>NovoSoft MDF Generator</name>
+    <description>NovoSoft Metadata Framework Generator for Java</description>
+    <url>http://www.novosoft.ru</url>
+
+    <licenses>
+        <license>
+            <name>GNU Library General Public License v2</name>
+            <url>http://www.gnu.org/licenses/lgpl-2.0.html</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <organization>
+        <name>NovoSoft Inc.</name>
+        <url>http://www.novosoft.ru</url>
+    </organization>
+
+    <dependencies>
+        <dependency>
+            <groupId>ru.novosoft</groupId>
+            <artifactId>nsmdf-mdf</artifactId>
+            <version>0.0.2</version>
+        </dependency>
+
+        <dependency>
+            <groupId>ru.novosoft</groupId>
+            <artifactId>nsmdf-mof</artifactId>
+            <version>0.0.2</version>
+        </dependency>
+
+        <dependency>
+            <groupId>ru.novosoft</groupId>
+            <artifactId>nsmof-jar</artifactId>
+            <version>0.0.2</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../lib/mof/nsmof.jar</systemPath>
+        </dependency>
+
+        <!-- JDOM for XML processing -->
+        <dependency>
+            <groupId>org.jdom</groupId>
+            <artifactId>jdom</artifactId>
+        </dependency>
+
+        <!-- Xerces XML parser -->
+        <dependency>
+            <groupId>xerces</groupId>
+            <artifactId>xercesImpl</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <!--
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifestFile>nsmdf_gen_manifest.mf</manifestFile>
+                        <manifestEntries>
+                            <Implementation-Version>${project.version}</Implementation-Version>
+                            <Specification-Version>${project.version}</Specification-Version>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+                -->
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>ru.novosoft.mdf.generator.GenMM</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

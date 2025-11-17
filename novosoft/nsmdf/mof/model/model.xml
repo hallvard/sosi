@@ -1,0 +1,1640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="1.1" xmlns:Model="omg.org/mof.Model/1.3">
+  <XMI.header>
+    <XMI.metamodel xmi.name="org.omg.mof.Model" xmi.version="1.1" />
+  </XMI.header>
+  <XMI.content>
+    <Model:Package  xmi.id="a1" name="Model" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+      <Model:Namespace.contents>
+        <Model:Tag xmi.id='myTag1' name='org.omg.xmi.namespace=Model' annotation='' tagId='org.omg.xmi.namespace' elements='a1'>
+          <Model:Tag.values>
+            <XMI.any xmi.type='string'>Model</XMI.any>
+          </Model:Tag.values>
+        </Model:Tag>
+        <Model:DataType xmi.id="a97" name="NameType" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+              <XMI.CorbaTcAlias xmi.tcName="NameType" xmi.tcId="IDL:org.omg.mof/Model/NameType:1.0">
+                <XMI.CorbaTypeCode>
+                  <XMI.CorbaTcString xmi.tcLength="0" />
+                </XMI.CorbaTypeCode>
+              </XMI.CorbaTcAlias>
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:DataType xmi.id="a109" name="AnnotationType" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+              <XMI.CorbaTcAlias xmi.tcName="AnnotationType" xmi.tcId="IDL:org.omg.mof/Model/AnnotationType:1.0">
+                <XMI.CorbaTypeCode>
+                  <XMI.CorbaTcString xmi.tcLength="0" />
+                </XMI.CorbaTypeCode>
+              </XMI.CorbaTcAlias>
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Class xmi.id="a29" name="ModelElement" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" constraints="c1 c2 c3 c4">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c1" name="MustBeContainedUnlessPackage" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a29">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+not self.oclIsTypeOf(Package) implies
+self.container -&gt; size = 1
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c2" name="FrozenAttributesCannotBeChanged" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a29">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.isFrozen() implies
+let myTypes = self.oclType() -&gt; allSupertypes() -&gt;
+includes(self.oclType()) in
+let myAttrs : Set(Attribute) =
+self.RefBaseObject::refMetaObject() -&gt;
+asOclType(Class) -&gt;
+findElementsByTypeExtended(Attribute) in
+myAttrs -&gt; forAll(a |
+self.RefObject::refValue@pre(a) =
+self.RefObject::refValue(a))
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c3" name="FrozenElementsCannotBeDeleted" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a29">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+post:
+(self.isFrozen@pre() and
+self.container@pre -&gt; notEmpty and
+self.container.isFrozen@pre()) implies
+(self.container.Object::non_existent() or
+not self.Object::non_existent())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c4" name="FrozenDependenciesCannotBeChanged" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a29">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+post:
+self.isFrozen() implies
+let myClasses = self.oclType() -&gt; allSupertypes() -&gt;
+includes(self.oclType()) in
+let myRefs = Set(Reference) =
+self.RefBaseObject::refMetaObject() -&gt;
+asOclType(Class) -&gt;
+findElementsByTypeExtended(Reference) in
+let myDepRefs = myRefs -&gt;
+select(r |
+Set{"contents", "constraints", "supertypes",
+"type", "referencedEnd", "exceptions",
+"importedNamespace", "elements"} -&gt;
+includes(r.name)) in
+myDepRefs -&gt;
+forAll(r |
+self.RefObject::refValue@pre(r) =
+self.RefObject::refValue(r))
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="name" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a97">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="qualifiedName" annotation="" visibility="public_vis" scope="instance_level" isChangeable="false" isDerived="true" type="a97">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="-1" is_ordered="true" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="annotation" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a109">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Reference name="requiredElements" annotation="" visibility="public_vis" scope="instance_level" isChangeable="false" type="a29" referencedEnd="a131">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+            <Model:DataType xmi.id="a116" name="DependencyKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+              <Model:DataType.typeCode>
+                <XMI.CorbaTypeCode>
+
+                  <XMI.CorbaTcAlias xmi.tcName="DependencyKind" xmi.tcId="IDL:org.omg.mof/Model/ModelElementClass/DependencyKind:1.0">
+
+                    <XMI.CorbaTypeCode>
+
+                      <XMI.CorbaTcString xmi.tcLength="0" />
+
+                    </XMI.CorbaTypeCode>
+
+                  </XMI.CorbaTcAlias>
+
+                </XMI.CorbaTypeCode>
+              </Model:DataType.typeCode>
+            </Model:DataType>
+            <Model:Constant name="ContainerDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">container</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="ContentsDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">contents</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="SignatureDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">signature</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="ConstraintDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">constraint</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="ConstrainedElementsDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">constrained
+elements</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="SpecializationDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">specialization</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="ImportDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">import</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="TypeDefinitionDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">type
+definition</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="ReferencedEndsDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">referenced
+ends</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="TaggedElementsDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">tagged
+elements</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="IndirectDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">indirect</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Constant name="AllDep" annotation="" type="a116">
+              <Model:Constant.value>
+                <XMI.any xmi.type="string" xmi.name="Model.ModelElement.DependencyKind">all</XMI.any>
+              </Model:Constant.value>
+            </Model:Constant>
+            <Model:Operation name="findRequiredElements" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="kinds" annotation="" direction="in_dir" type="a116">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="-1" is_ordered="false" is_unique="true" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="recursive" annotation="" direction="in_dir" type="a98">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="isRequiredBecause" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a98">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="otherElement" annotation="" direction="in_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="reason" annotation="" direction="out_dir" type="a116">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Reference name="container" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a6" referencedEnd="a120">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="0" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+            <Model:Reference name="constraints" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a58" referencedEnd="a126">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+            <Model:DataType xmi.id="a117" name="VerifyResultKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+              <Model:DataType.typeCode>
+                <XMI.CorbaTypeCode>
+
+                  <XMI.CorbaTcEnum xmi.tcName="VerifyResultKind" xmi.tcId="IDL:org.omg.mof/Model/ModelElementClass/VerifyResultKind:1.0">
+
+                    <XMI.CorbaTcEnumLabel xmi.tcName="valid" />
+
+                    <XMI.CorbaTcEnumLabel xmi.tcName="invalid" />
+
+                    <XMI.CorbaTcEnumLabel xmi.tcName="published" />
+
+                  </XMI.CorbaTcEnum>
+
+                </XMI.CorbaTypeCode>
+              </Model:DataType.typeCode>
+            </Model:DataType>
+            <Model:DataType xmi.id="a111" name="DepthKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+              <Model:DataType.typeCode>
+                <XMI.CorbaTypeCode>
+
+                  <XMI.CorbaTcEnum xmi.tcName="DepthKind" xmi.tcId="IDL:org.omg.mof/Model/ModelElementClass/DepthKind:1.0">
+
+                    <XMI.CorbaTcEnumLabel xmi.tcName="shallow" />
+
+                    <XMI.CorbaTcEnumLabel xmi.tcName="deep" />
+
+                  </XMI.CorbaTcEnum>
+
+                </XMI.CorbaTypeCode>
+              </Model:DataType.typeCode>
+            </Model:DataType>
+            <Model:DataType xmi.id="a103" name="ViolationType" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+              <Model:DataType.typeCode>
+                <XMI.CorbaTypeCode>
+
+                  <XMI.CorbaTcStruct xmi.tcName="ViolationType" xmi.tcId="IDL:org.omg.mof/Model/ModelElementClass/ViolationType:1.0">
+
+                    <XMI.CorbaTcField xmi.tcName="error_kind">
+
+                      <XMI.CorbaTypeCode>
+
+                        <XMI.CorbaTcString xmi.tcLength="0" />
+
+                      </XMI.CorbaTypeCode>
+
+                    </XMI.CorbaTcField>
+
+                    <XMI.CorbaTcField xmi.tcName="element_in_error">
+
+                      <XMI.CorbaTypeCode>
+
+                        <XMI.CorbaTcObjRef xmi.tcName="" xmi.tcId="IDL:org.omg.mof/Reflective/RefObject:1.0" />
+
+                      </XMI.CorbaTypeCode>
+
+                    </XMI.CorbaTcField>
+
+                    <XMI.CorbaTcField xmi.tcName="values_in_error">
+
+                      <XMI.CorbaTypeCode>
+
+                        <XMI.CorbaTcObjRef xmi.tcName="" xmi.tcId="IDL:org.omg.mof/Reflective/NamedObjectList:1.0" />
+
+                      </XMI.CorbaTypeCode>
+
+                    </XMI.CorbaTcField>
+
+                    <XMI.CorbaTcField xmi.tcName="error_description">
+
+                      <XMI.CorbaTypeCode>
+
+                        <XMI.CorbaTcString xmi.tcLength="0" />
+
+                      </XMI.CorbaTypeCode>
+
+                    </XMI.CorbaTcField>
+
+                  </XMI.CorbaTcStruct>
+
+                </XMI.CorbaTypeCode>
+              </Model:DataType.typeCode>
+            </Model:DataType>
+            <Model:Operation name="verify" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a117">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="depth" annotation="" direction="in_dir" type="a111">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="violations" annotation="" direction="out_dir" type="a103">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="isFrozen" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a98">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="isVisible" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a98">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="otherElement" annotation="" direction="in_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:DataType xmi.id="a110" name="VisibilityKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcEnum xmi.tcName="VisibilityKind" xmi.tcId="IDL:org.omg.mof/Model/VisibilityKind:1.0">
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="public_vis" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="protected_vis" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="private_vis" />
+
+              </XMI.CorbaTcEnum>
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Class xmi.id="a6" name="Namespace" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" constraints="c5" supertypes="a29">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c5" name="ContentNamesMustNotCollide" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a6">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.contents.forAll(
+e1, e2 | e1.name = e2.name implies r1 = r2)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Exception xmi.id="NameNotFound" name="NameNotFound" annotation="" visibility="public_vis" scope="instance_level">
+              <Model:Namespace.contents>
+                <Model:Parameter name="name" annotation="" direction="out_dir" type="a97">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Exception>
+            <Model:Exception xmi.id="NameNotResolved" name="NameNotResolved" annotation="" visibility="public_vis" scope="instance_level">
+              <Model:Namespace.contents>
+                <Model:Parameter name="explanation" annotation="" direction="out_dir" type="a100">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="restOfName" annotation="" direction="out_dir" type="a97">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Exception>
+            <Model:Reference name="contents" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a29" referencedEnd="a121">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+            <Model:Operation name="lookupElement" annotation="" visibility="public_vis" scope="instance_level" isQuery="true" exceptions="NameNotFound">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="0" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="name" annotation="" direction="in_dir" type="a97">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="resolveQualifiedName" annotation="" visibility="public_vis" scope="instance_level" isQuery="true" exceptions="NameNotResolved">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="qualifiedName" annotation="" direction="in_dir" type="a97">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="-1" is_ordered="true" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="findElementsByType" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="ofType" annotation="" direction="in_dir" type="a27">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="includeSubtypes" annotation="" direction="in_dir" type="a98">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="nameIsValid" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a98">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="proposedName" annotation="" direction="in_dir" type="a97">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a71" name="GeneralizableElement" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" constraints="c6 c7 c8 c9 c10 c11 c12" supertypes="a6">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c6" name="SupertypeMustNotBeSelf" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a71">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.allSupertypes() -&gt; forAll(s | s &lt;&gt; self)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c7" name="SupertypeKindMustBeSame" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a71">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.supertypes -&gt; forAll(s | s.oclType() = self.oclType())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c8" name="ContentsMustNotCollideWithSupertypes" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a71">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+let superContents = self.allSupertypes() -&gt;
+collect(s | s.contents) in
+self.contents -&gt;
+forAll(m1 |
+superContents -&gt;
+forAll(m2 |
+m1.name = m2.name implies m1 = m2))
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c9" name="DiamondRuleMustBeObeyed" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a71">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+let superNamespaces =
+self.supertypes -&gt; collect(s | s.extendedNamespace) in
+superNamespaces -&gt; asSet -&gt; isUnique(s | s.name)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c10" name="NoSupertypesAllowedForRoot" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a71">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.isRoot implies self.supertypes -&gt; isEmpty
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c11" name="SupertypesMustBeVisible" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a71">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.supertypes -&gt; forAll(s | self.isVisible(s))
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c12" name="NoSubtypesAllowedForLeaf" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a71">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.supertypes -&gt; forAll(s | not s.isLeaf)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="isRoot" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="isLeaf" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="isAbstract" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="visibility" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a110">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Reference xmi.id="a140" name="supertypes" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a71" referencedEnd="a138">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+            <Model:Operation name="allSupertypes" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a71">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="lookupElementExtended" annotation="" visibility="public_vis" scope="instance_level" isQuery="true" exceptions="NameNotFound">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="name" annotation="" direction="in_dir" type="a97">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="findElementsByTypeExtended" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a29">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="ofType" annotation="" direction="in_dir" type="a27">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="includeSubtypes" annotation="" direction="in_dir" type="a98">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a96" name="TypedElement" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" constraints="c13 c14" supertypes="a29">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c13" name="AssociationsCannotBeTypes" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a96">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: not self.type.oclIsKindOf(Association)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c14" name="TypeMustBeVisible" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a96">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.isVisible(self.type)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Reference name="type" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a5" referencedEnd="a155">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a5" name="Classifier" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a71" />
+        <Model:Class xmi.id="a27" name="Class" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c15 c16" supertypes="a5">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c15" name="ClassContainmentRules" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a27">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+Set{Class, DataType, Attribute, Reference, Operation,
+Exception, Constraint, Tag} -&gt;
+includesAll(self.contentTypes())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c16" name="AbstractClassesCannotBeSingleton" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a27">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.isAbstract implies not self.isSingleton
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="isSingleton" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:DataType xmi.id="a102" name="TypeDescriptor" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcAlias xmi.tcName="TypeDescriptor" xmi.tcId="IDL:org.omg.mof/Model/TypeDescriptor:1.0">
+
+                <XMI.CorbaTypeCode>
+
+                  <XMI.CorbaTcTypeCode />
+
+                </XMI.CorbaTypeCode>
+
+              </XMI.CorbaTcAlias>
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Class xmi.id="a88" name="DataType" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c17 c18 c19 c20" supertypes="a5">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c17" name="DataTypeContainmentRules" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a27">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+Set{TypeAlias, Constraint, Tag} -&gt;
+includesAll(self.contentTypes())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c18" name="ThisTypecodeNotSupported" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a88">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.typeCode.allTypeKinds() -&gt;
+excludes(Set{#tk_void, #tk_Principal, #tk_null, #tk_except,
+#tk_value, #tk_value_box, #tk_native,
+#tk_abstract_interface})
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c19" name="DataTypesHaveNoSupertypes" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a88">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.supertypes -&gt; isEmpty
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c20" name="DataTypesCannotBeAbstract" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a88">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: not self.isAbstract
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="typeCode" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a102">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a104" name="TypeAlias" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a96" />
+        <Model:DataType xmi.id="a113" name="ScopeKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcEnum xmi.tcName="ScopeKind" xmi.tcId="IDL:org.omg.Mof/Model/ScopeKind:1.0">
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="instance_level" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="classifier_level" />
+
+              </XMI.CorbaTcEnum>
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Class xmi.id="a2" name="Feature" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a29">
+          <Model:Namespace.contents>
+            <Model:Attribute name="scope" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a113">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="visibility" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a110">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Constant name="Unbounded" annotation="" type="uLong">
+          <Model:Constant.value>
+            <XMI.any xmi.type="uLong" xmi.name="">-1</XMI.any>
+          </Model:Constant.value>
+        </Model:Constant>
+        <Model:DataType xmi.id="a99" name="MultiplicityType" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" constraints="c55 c56 c57 c58">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcStruct xmi.tcName="MultiplicityType" xmi.tcId="IDL:org.omg.mof/Model/MultiplicityType:1.0">
+
+                <XMI.CorbaTcField xmi.tcName="lower">
+
+                  <XMI.CorbaTypeCode>
+
+                    <XMI.CorbaTcLong />
+
+                  </XMI.CorbaTypeCode>
+
+                </XMI.CorbaTcField>
+
+                <XMI.CorbaTcField xmi.tcName="upper">
+
+                  <XMI.CorbaTypeCode>
+
+                    <XMI.CorbaTcLong />
+
+                  </XMI.CorbaTypeCode>
+
+                </XMI.CorbaTcField>
+
+                <XMI.CorbaTcField xmi.tcName="is_ordered">
+
+                  <XMI.CorbaTypeCode>
+
+                    <XMI.CorbaTcBoolean />
+
+                  </XMI.CorbaTypeCode>
+
+                </XMI.CorbaTcField>
+
+                <XMI.CorbaTcField xmi.tcName="is_unique">
+
+                  <XMI.CorbaTypeCode>
+
+                    <XMI.CorbaTcBoolean />
+
+                  </XMI.CorbaTypeCode>
+
+                </XMI.CorbaTcField>
+
+              </XMI.CorbaTcStruct>
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c55" name="LowerCannotBeNegativeOrUnbounded" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a99">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.lower &gt;= 0 and self.lower &lt;&gt; Unbounded
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c56" name="LowerCannotExceedUpper" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a99">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.lower &lt;= self.upper or self.upper = Unbounded
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c57" name="UpperMustBePositive" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a99">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.upper &gt;= 1 or self.upper = Unbounded
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c58" name="MustBeUnorderedNonunique" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a99">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.upper = 1 implies
+(not self.isOrdered and not self.isUnique)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+          </Model:Namespace.contents>
+        </Model:DataType>
+        <Model:Class xmi.id="a20" name="StructuralFeature" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a2 a96">
+          <Model:Namespace.contents>
+            <Model:Attribute name="multiplicity" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a99">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="isChangeable" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a23" name="Attribute" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a20">
+          <Model:Namespace.contents>
+            <Model:Attribute name="isDerived" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a86" name="Reference" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c21 c22 c23 c24 c25 c26 c27" supertypes="a20">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c21" name="ReferenceMultiplicityMustMatchEnd" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a86">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.multiplicity = self.referencedEnd.multiplicity
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c22" name="ReferenceMustBeInstanceScoped" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a86">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.scope = #instance_level
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c23" name="ChangeableReferenceMustHaveChangeableEnd" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a86">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.isChangeable = self.referencedEnd.isChangeable
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c24" name="ReferenceTypeMustMatchEndType" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a86">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.type = self.referencedEnd.type
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c25" name="ReferencedEndMustBeNavigable" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a86">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.referencedEnd.isNavigable
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c26" name="ContainerMustMatchExposedType" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a86">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.container.allSupertypes() -&gt; including(self) -&gt;
+includes(self.referencedEnd.otherEnd.type)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c27" name="ReferencedEndMustBeVisible" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a86">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.isVisible(self.referencedEnd)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Reference name="exposedEnd" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a90" referencedEnd="a150">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+            <Model:Reference name="referencedEnd" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a90" referencedEnd="a146">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a67" name="BehavioralFeature" annotation="" visibility="public_vis" isAbstract="true" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a2 a6" />
+        <Model:Class xmi.id="a25" name="Operation" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c28 c29 c30" supertypes="a67">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c28" name="OperationContainmentRules" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a25">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+Set{Parameter, Constraint, Tag} -&gt;
+includesAll(self.contentTypes())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c29" name="OperationsHaveAtMostOneReturn" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a25">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.contents -&gt;
+select(c | c.oclIsTypeOf(Parameter)) -&gt;
+select(p : Parameter | p.direction = #return_dir) -&gt;
+size &lt; 2
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c30" name="OperationExceptionsMustBeVisible" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a25">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.exceptions -&gt; forAll(e | self.isVisible(e))
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="isQuery" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Reference xmi.id="a136" name="exceptions" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a87" referencedEnd="a134">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a87" name="Exception" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c31 c32" supertypes="a67">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c31" name="ExceptionContainmentRules" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a87">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: Set{Parameter, Tag}) -&gt; includesAll(self.contentTypes())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c32" name="ExceptionsHaveOnlyOutParameters" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a87">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.contents -&gt;
+select(c | c.oclIsTypeOf(Parameter)) -&gt;
+forAll(p : Parameter | p.direction = #out_dir)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a62" name="Association" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c33 c34 c36 c37 c38 c39" supertypes="a5">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c33" name="AssociationContainmentRules" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a62">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+Set{AssociationEnd, Constraint, Tag} -&gt;
+includesAll(self.contentTypes())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c34" name="AssociationsHaveNoSupertypes" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a62">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.supertypes -&gt; isEmpty
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c36" name="AssociationMustBeRootAndLeaf" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a62">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.isRoot and self.isLeaf
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c37" name="AssociationsCannotBeAbstract" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a62">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: not self.isAbstract
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c38" name="AssociationsMustBePublic" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a62">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.visibility = #public_vis
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c39" name="AssociationsMustBeBinary" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a62">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.contents -&gt;
+select(c | c.oclIsTypeOf(AssociationEnd)) -&gt; size = 2
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="isDerived" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:DataType xmi.id="a114" name="AggregationKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcEnum xmi.tcName="AggregationKind" xmi.tcId="IDL:org.omg.mof/Model/AggregationKind:1.0">
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="none" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="shared" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="composite" />
+
+              </XMI.CorbaTcEnum>
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Class xmi.id="a90" name="AssociationEnd" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c40 c41 c42 c43" supertypes="a96">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c40" name="EndTypeMustBeClass" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a90">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.type.oclIsTypeOf(Class)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c41" name="EndsMustBeUnique" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a90">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+(self.multiplicity.upper &gt; 1 or
+self.multiplicity.upper = UNBOUNDED) implies
+self.multiplicity.isUnique
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c42" name="CannotHaveTwoOrderedEnds" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a90">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.multiplicity.isOrdered implies
+not self.otherEnd.multiplicity.isOrdered
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c43" name="CannotHaveTwoAggregateEnds" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a90">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.aggregation &lt;&gt; #none implies self.otherEnd = #none
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="isNavigable" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="aggregation" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a114">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="multiplicity" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a99">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="isChangeable" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Operation name="otherEnd" annotation="" visibility="public_vis" scope="instance_level" isQuery="true">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a90">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a50" name="Package" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c44 c45" supertypes="a71">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c44" name="PackageContainmentRules" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a50">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+Set{Package, Class, DataType, Association, Exception,
+Constraint, Import, Tag}) -&gt; includesAll(self.contentTypes)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c45" name="PackagesCannotBeAbstract" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a50">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: not self.isAbstract
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:DataType xmi.id="t2" name="FormatType" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+              <Model:DataType.typeCode>
+                <XMI.CorbaTypeCode>
+
+                  <XMI.CorbaTcAlias xmi.tcName="FormatType" xmi.tcId="IDL:org.omg.mof/Model/PackageClass/FormatType:1.0">
+
+                    <XMI.CorbaTypeCode>
+
+                      <XMI.CorbaTcString xmi.tcLength="0" />
+
+                    </XMI.CorbaTypeCode>
+
+                  </XMI.CorbaTcAlias>
+
+                </XMI.CorbaTypeCode>
+              </Model:DataType.typeCode>
+            </Model:DataType>
+            <Model:Exception xmi.id="FormatNotSupported" name="FormatNotSupported" annotation="" visibility="public_vis" scope="instance_level" />
+            <Model:Exception xmi.id="ObjectNotExternalizable" name="ObjectNotExternalizable" annotation="" visibility="public_vis" scope="instance_level">
+              <Model:Namespace.contents>
+                <Model:Parameter name="explanation" annotation="" direction="out_dir" type="a100">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Exception>
+            <Model:Exception xmi.id="IllformedExternalizedObject" name="IllformedExternalizedObject" annotation="" visibility="public_vis" scope="instance_level">
+              <Model:Namespace.contents>
+                <Model:Parameter name="explanation" annotation="" direction="out_dir" type="a100">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Exception>
+            <Model:Operation name="externalize" annotation="" visibility="public_vis" scope="instance_level" isQuery="true" exceptions="ObjectNotExternalizable FormatNotSupported">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a101">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="format" annotation="" direction="in_dir" type="t2">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+            <Model:Operation name="internalize" annotation="" visibility="public_vis" scope="classifier_level" isQuery="false" exceptions="FormatNotSupported IllformedExternalizedObject">
+              <Model:Namespace.contents>
+                <Model:Parameter name="*return" annotation="" direction="return_dir" type="a50">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="format" annotation="" direction="in_dir" type="t2">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+                <Model:Parameter name="stream" annotation="" direction="in_dir" type="a101">
+                  <Model:Parameter.multiplicity>
+                    <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+                  </Model:Parameter.multiplicity>
+                </Model:Parameter>
+              </Model:Namespace.contents>
+            </Model:Operation>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a68" name="Import" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c46 c47 c48 c49 c50" supertypes="a29">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c46" name="ImportedNamespaceMustBeVisible" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a68">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.container.isVisible(self.importedNamespace)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c47" name="CanOnlyImportPackagesAndClasses" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a68">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.imported.oclIsTypeOf(Class) or
+self.imported.oclIsTypeOf(Package)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c48" name="CannotImportSelf" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a68">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.container &lt;&gt; self.imported
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c49" name="CannotImportNestedComponents" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a68">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: not self.container.allContents() -&gt; includes(self.imported)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c50" name="NestedPackagesCannotImport" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a68">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.container -&gt; notEmpty implies
+self.container -&gt; asSequence -&gt; first -&gt; container -&gt; isEmpty
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="visibility" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a110">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="isClustered" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a98">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Reference name="importedNamespace" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a6" referencedEnd="a142">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:DataType xmi.id="a112" name="DirectionKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcEnum xmi.tcName="DirectionKind" xmi.tcId="IDL:org.omg.mof/Model/DirectionKind:1.0">
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="in_dir" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="out_dir" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="inout_dir" />
+
+                <XMI.CorbaTcEnumLabel xmi.tcName="return_dir" />
+
+              </XMI.CorbaTcEnum>
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:DataType xmi.id="a115" name="EvaluationKind" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+           <Model:DataType.typeCode>
+             <XMI.CorbaTypeCode>
+               <XMI.CorbaTcEnum xmi.tcName="EvaluationKind" xmi.tcId="IDL:org.omg.mof/Model/NamespaceClass/EvaluationKind:1.0">
+               <XMI.CorbaTcEnumLabel xmi.tcName="immediate" />
+
+                  <XMI.CorbaTcEnumLabel xmi.tcName="deferred" />
+
+                </XMI.CorbaTcEnum>
+
+             </XMI.CorbaTypeCode>
+           </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Class xmi.id="a64" name="Parameter" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a96">
+          <Model:Namespace.contents>
+            <Model:Attribute name="direction" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a112">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="multiplicity" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a99">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a58" name="Constraint" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c51 c52" supertypes="a29">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c51" name="CannotConstrainThisElement" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a58">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.constrainedElements -&gt;
+forAll(c |
+not Set{Constraint, Tag, Imports,
+TypeAlias, Constant} -&gt;
+includes(c.oclType())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c52" name="ConstraintsLimitedToContainer" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a58">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.constrainedElements -&gt;
+forAll(c | self.container.extendedNamespace() -&gt;
+includes(c))
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="expression" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a101">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="language" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a100">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="evaluationPolicy" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a115">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Reference name="constrainedElements" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a29" referencedEnd="a125">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:DataType xmi.id="t1" name="LiteralType" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcAlias xmi.tcName="LiteralType" xmi.tcId="IDL:org.omg.mof/Model/LiteralType:1.0">
+
+                <XMI.CorbaTypeCode>
+
+                  <XMI.CorbaTcAny />
+
+                </XMI.CorbaTypeCode>
+
+              </XMI.CorbaTcAlias>
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Class xmi.id="a84" name="Constant" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" constraints="c53 c54" supertypes="a96">
+          <Model:Namespace.contents>
+            <Model:Constraint xmi.id="c53" name="ConstantsValueMustMatchType" annotation="" language="OCL" evaluationPolicy="deferred" constrainedElements="a84">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv: self.value.type -&gt; equals(self.type -&gt; mapToTypecode())
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Constraint xmi.id="c54" name="ConstantsTypeMustBeSimpleDataType" annotation="" language="OCL" evaluationPolicy="immediate" constrainedElements="a84">
+              <Model:Constraint.expression>
+                <XMI.any xmi.type="string" xmi.name="">
+inv:
+self.type.oclIsKindOf(DataType) and
+Set{#tk_short, #tk_ushort, #tk_long, #tk_ulong, #tk_char,
+#tk_octet, #tk_float, #tk_double, #tk_boolean, #tk_string,
+#tk_wchar, #tk_wstring, #tk_longlong, #tk_ulonglong,
+#tk_longdouble, #tk_fixed} -&gt;
+includes(self.type.asType(DataType).typecode.
+unwindAliases().kind)
+</XMI.any>
+              </Model:Constraint.expression>
+            </Model:Constraint>
+            <Model:Attribute name="value" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="t1">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Class xmi.id="a105" name="Tag" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false" isSingleton="false" supertypes="a29">
+          <Model:Namespace.contents>
+            <Model:Attribute name="tagId" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a100">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Attribute name="values" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" isDerived="false" type="a101">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="false" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Attribute>
+            <Model:Reference name="elements" annotation="" visibility="public_vis" scope="instance_level" isChangeable="true" type="a29" referencedEnd="a159">
+              <Model:StructuralFeature.multiplicity>
+                <Model:MultiplicityType lower="1" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:StructuralFeature.multiplicity>
+            </Model:Reference>
+          </Model:Namespace.contents>
+        </Model:Class>
+        <Model:Association xmi.id="a157" name="AttachesTo" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a159" name="modelElement" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a29">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="1" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a158" name="tag" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a105">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a129" name="DependsOn" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="true">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a130" name="dependent" annotation="" aggregation="none" isNavigable="true" isChangeable="false" type="a29">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a131" name="provider" annotation="" aggregation="none" isNavigable="true" isChangeable="false" type="a29">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a119" name="Contains" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a120" name="container" annotation="" aggregation="composite" isNavigable="true" isChangeable="true" type="a6">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="1" is_ordered="false" is_unique="false" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a121" name="containedElement" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a29">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a137" name="Generalizes" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a138" name="supertype" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a71">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a139" name="subtype" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a71">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a141" name="Aliases" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a143" name="importer" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a68">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a142" name="imported" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a6">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a124" name="Constrains" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a126" name="constraint" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a58">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a125" name="constrainedElement" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a29">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="1" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a133" name="CanRaise" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a135" name="operation" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a25">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a134" name="except" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a87">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="true" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a149" name="Exposes" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="true">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a151" name="referrer" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a86">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a150" name="exposedEnd" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a90">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a145" name="RefersTo" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a147" name="referent" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a86">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a146" name="referencedEnd" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a90">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:Association xmi.id="a153" name="IsOfType" annotation="" visibility="public_vis" isAbstract="false" isRoot="true" isLeaf="true" isDerived="false">
+          <Model:Namespace.contents>
+            <Model:AssociationEnd xmi.id="a155" name="type" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a5">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="1" upper="1" is_ordered="false" is_unique="false" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+            <Model:AssociationEnd xmi.id="a154" name="typedElements" annotation="" aggregation="none" isNavigable="true" isChangeable="true" type="a96">
+              <Model:AssociationEnd.multiplicity>
+                <Model:MultiplicityType lower="0" upper="-1" is_ordered="false" is_unique="true" />
+              </Model:AssociationEnd.multiplicity>
+            </Model:AssociationEnd>
+          </Model:Namespace.contents>
+        </Model:Association>
+        <Model:DataType xmi.id="a101" name="any" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcAny />
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:DataType xmi.id="a98" name="boolean" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcBoolean />
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:DataType xmi.id="a100" name="string" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcString xmi.tcLength="0" />
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:DataType xmi.id="uLong" name="unsigned long" annotation="" visibility="public_vis" isAbstract="false" isRoot="false" isLeaf="false">
+          <Model:DataType.typeCode>
+            <XMI.CorbaTypeCode>
+
+              <XMI.CorbaTcUlong />
+
+            </XMI.CorbaTypeCode>
+          </Model:DataType.typeCode>
+        </Model:DataType>
+        <Model:Tag name="IDL Prefix" annotation="" tagId="org.omg.mof.idl_prefix" elements="a1">
+          <Model:Tag.values>
+            <XMI.any xmi.type="string" xmi.name="">org.omg.mof</XMI.any>
+          </Model:Tag.values>
+        </Model:Tag>
+        <Model:Tag name="IDL Name for Attribute" annotation="" tagId="org.omg.mof.idl_substitute_name" elements="a23">
+          <Model:Tag.values>
+            <XMI.any xmi.type="string" xmi.name="">MofAttribute</XMI.any>
+          </Model:Tag.values>
+        </Model:Tag>
+        <Model:Tag name="IDL Name for Exception" annotation="" tagId="org.omg.mof.idl_substitute_name" elements="a87">
+          <Model:Tag.values>
+            <XMI.any xmi.type="string" xmi.name="">MofException</XMI.any>
+          </Model:Tag.values>
+        </Model:Tag>
+      </Model:Namespace.contents>
+    </Model:Package>
+  </XMI.content>
+</XMI>

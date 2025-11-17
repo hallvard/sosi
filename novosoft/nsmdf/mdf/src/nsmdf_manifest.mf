@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+
+Name: ru/novosoft/mdf/
+Specification-Title: Novosoft Meta Data Framework API Specification
+Specification-Version: @version@
+Specification-Vendor: Novosoft Inc.
+Created-By: 1.3.0 (Sun Microsystems Inc.)
+Implementation-Vendor: Novosoft Inc.
+Implementation-Version: @version@
+Implementation-Title: Novosoft Meta Data Framework

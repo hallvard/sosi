@@ -1,0 +1,136 @@
+<?xml version="1.0"?>
+
+<!-- ======================================================================= -->
+<!-- NovoSoft Metadata Framework for Java build file                                    -->
+<!-- ======================================================================= -->
+
+<project name="nsmdf" default="main" basedir=".">
+
+  <target name="init">
+    <property name="Name" value="NovoSoft Metadata Framework for Java"/>
+    <property name="name" value="nsmdf"/>
+    <property name="version" value="0.0.2"/>
+    <property name="debug" value="on"/>
+
+    <property name="build" value="${basedir}/build"/>
+    <property name="mof.src.dir" value="${build}/mof/src"/>
+    <property name="mof.src" value="${basedir}/mof/src"/>
+    <property name="mof.classes" value="${build}/mof/classes"/>
+    <property name="mof.manifest" value="nsmof_manifest.mf" />
+    <property name="src.dir" value="${basedir}/src"/>
+    <property name="generator.src.dir" value="${basedir}/generator/src"/>
+    <property name="generator.dir" value="${basedir}/generator"/>
+    <property name="src.jar.dir" value="${basedir}"/>
+    <property name="lib.dir" value="${basedir}/lib"/>
+    <property name="classes" value="${basedir}/build/classes"/>
+    <property name="generator.classes" value="${basedir}/build/gen/classes"/>
+
+    <property name="manifest" value="nsmdf_manifest.mf"/>
+    <property name="nsmdf_gen_manifest" value="nsmdf_gen_manifest.mf"/>
+<!--    <property name="build.compiler" value="jikes"/>-->
+
+   <property name="classpath" value="${gen.classes};${.classpath}"/>
+   <property name="generator.classpath" value="${lib.dir}/mof/nsmof.jar;${lib.dir}/mof/nsmdf.jar;${build}/nsmdf_gen.jar"/>
+  </target>
+
+  <!-- =================================================================== -->
+  <!-- Main                                                                -->
+  <!-- =================================================================== -->
+  <target name="main" depends="compile_generator">
+
+  </target>
+
+  <target name="compile_generator" depends="init">
+    <mkdir dir="${generator.classes}"/>
+    <javac destdir="${generator.classes}"
+           classpath="${generator.classpath}"
+           debug="on"
+           deprecation="off"
+           optimize="off"
+    >
+      <src path="${generator.src.dir}"/>
+      <src path="${mof.src}"/>
+    </javac>
+  </target>
+
+
+
+  <target name="compile" depends="init">
+    <mkdir dir="${classes}"/>
+    <javac srcdir="${src.dir}"
+           destdir="${classes}"
+           debug="on"
+           deprecation="off"
+           optimize="off"
+    >
+    </javac>
+  </target>
+
+
+  <target name="nsmdf_jar" depends="compile">
+    <delete file="${build}/nsmdf.jar"/>
+    <filter token="version" value="${version}"/>
+    <copy file="src/${manifest}"
+          tofile="${build}/${manifest}"
+          filtering="on"
+    />
+    <jar jarfile="${build}/nsmdf.jar"
+         basedir="${classes}"
+         manifest="${build}/${manifest}"
+    >
+    </jar>
+  </target>
+
+
+  <target name="nsmdf_gen_jar" depends="compile_generator">
+    <delete file="${build}/nsmdf_gen.jar"/>
+    <filter token="version" value="${version}"/>
+    <copy file="${generator.dir}/${nsmdf_gen_manifest}"
+          tofile="${build}/${nsmdf_gen_manifest}"
+          filtering="on"
+    />
+    <jar jarfile="${build}/nsmdf_gen.jar" basedir="${build}/gen/classes"
+         manifest="${build}/${nsmdf_gen_manifest}"
+    />
+  </target>
+
+  <target name="mof_generate" depends="init">
+    <delete dir="${mof.src.dir}"/>
+    <java classname="ru.novosoft.mdf.generator.GenMM"
+          args="-model mof/model/model.xml -config mof/model/config.prp -d ${mof.src.dir}"
+          classpath="${generator.classpath};${build}/nsmdf_gen.jar"
+    >
+    </java>
+  </target>
+
+
+  <target name="mof_compile" depends="mof_generate">
+    <delete dir="${mof.classes}"/>
+    <mkdir dir="${mof.classes}"/>
+    <javac srcdir="${mof.src.dir}"
+           destdir="${mof.classes}"
+           debug="on"
+           deprecation="off"
+           optimize="off"
+           classpath="${build}/nsmdf.jar"
+    >
+    </javac>
+  </target>
+
+
+  <target name="nsmof_jar" depends="mof_compile">
+    <delete file="${build}/nsmof.jar"/>
+    <filter token="version" value="${version}"/>
+    <copy file="mof/${mof.manifest}"
+          tofile="${build}/${mof.manifest}"
+          filtering="on"
+    />
+    <jar jarfile="${build}/nsmof.jar"
+         basedir="${mof.classes}"
+         manifest="${build}/${mof.manifest}"
+    >
+    </jar>
+  </target>
+
+</project>
+

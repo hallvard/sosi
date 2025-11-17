@@ -1,0 +1,14 @@
+interfaces.generate=true
+interfaces.package.tagId=org.omg.mof.idl_prefix
+interfaces.package.map.org.omg.mof.Model=ru.novosoft.mdf.mof.model
+interfaces.prefix=M
+interfaces.suffix=
+
+impl.generate=true
+impl.package.tagId=org.omg.mof.idl_prefix
+impl.package.map.org.omg.mof.Model=ru.novosoft.mdf.mof.impl.model
+impl.prefix=MOF
+impl.suffix=Impl
+impl.repository.package=ru.novosoft.mdf.mof.impl
+impl.repository.name=MOFRepositoryImpl
+impl.xmi.namespace.map.Model=omg.org/mof.Model/1.3

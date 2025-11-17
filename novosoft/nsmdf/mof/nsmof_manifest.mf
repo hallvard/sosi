@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Class-Path: jdom.jar nsmdf.jar
+
+Name: ru/novosoft/uml/
+Specification-Title: Novosoft MOF 1.3 API Specification
+Specification-Version: @version@
+Specification-Vendor: Novosoft Inc.
+Implementation-Vendor: Novosoft Inc.
+Implementation-Version: @version@
+Implementation-Title: Novosoft MOF 1.3 Library
